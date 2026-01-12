@@ -1,0 +1,14 @@
+{
+  "sw-customer": {
+    "detail": {
+      "tabRewards": "Belohnungspunkte",
+      "cardTitleRewards": "Belohnung"
+    },
+    "rewardList": {
+      "labelrewardRules": "Belohnungsregeln",
+      "labelrewardAmount": "Höhe",
+      "labelrewardPoints": "Belohnungspunkte",
+      "labelCreatedAt": "Hergestellt in"
+    }
+  }
+}

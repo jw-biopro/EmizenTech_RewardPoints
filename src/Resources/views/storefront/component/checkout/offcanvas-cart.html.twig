@@ -1,0 +1,51 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
+
+
+{% block component_offcanvas_cart_actions_promotion_form %}
+    {{ parent() }}
+
+    {% block page_checkout_cart_reward_action_proceed %}
+        {% if context.customer %}
+            {% block page_checkout_cart_add_rewards %}
+                <form action="{{ path('frontend.customer.rewards.add') }}"
+                        class="cart-add-rewards js-offcanvas-cart-add-rewards"
+                        method="post">
+
+                    {% block page_checkout_cart_add_rewards_forward %}
+                            <input type="hidden"
+                                name="redirectTo"
+                                value="frontend.cart.offcanvas">
+                    {% endblock %}
+                    {% block page_checkout_cart_add_rewards_input_group %}
+                            <div class="input-group">
+                                {# {% block page_checkout_cart_add_rewards_label %}
+                                    <label class="visually-hidden" for="addRewardsInput">
+                                        {{ "checkout.addRewardsLabel"|trans|sw_sanitize }}
+                                    </label>
+                                {% endblock %} #}
+
+                                {% block page_checkout_cart_add_rewards_input %}
+                                    <input type="text"
+                                            name="code"
+                                            class="form-control"
+                                            id="addRewardsInput"
+                                            placeholder="{{ "checkout.addRewardsPlaceholder"|trans|striptags }}"
+                                            aria-label="{{ "checkout.addRewardsLabel"|trans|striptags }}"
+                                            aria-describedby="addRewards"
+                                            required="required">
+                                {% endblock %}
+
+                                {% block page_checkout_cart_add_rewards_submit %}
+                                    <button class="btn btn-secondary"
+                                            type="submit"
+                                            id="addRewards">
+                                        {% sw_icon 'checkmark' %}
+                                    </button>
+                                {% endblock %}
+                            </div>
+                    {% endblock %}
+                </form>
+            {% endblock %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

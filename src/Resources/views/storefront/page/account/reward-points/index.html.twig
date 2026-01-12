@@ -1,0 +1,109 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account_main_content %}
+     {% block page_account_rewards %}
+          <div class="account-rewards">
+	          {% block page_account_rewards_welcome %}
+	               <div class="account-welcome">
+	                    {% block page_account_rewards_welcome_headline %}
+                            <div class="row align-items-center">
+                                <div class="col-12 col-sm-6">
+                                    <h1>{{ "account.rewardPointsTitle"|trans|sw_sanitize }}</h1>
+                                </div>
+                                <div class="col-12 col-sm-6 text-right">
+                                    <p>Current Balance <strong>{{ page.sumRewards }} Points</strong></p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-title">
+                                    {{ "account.rewardsWelcome"|trans|sw_sanitize }}
+                                </div>
+                            </div>
+	                    {% endblock %}
+	               </div>
+	          {% endblock %}
+	          {% block page_account_rewards_main %}
+	          	<div class="account-rewards-main js-reward-container">
+		               {% if page.rewardTotal == 0 %}
+	                        {% block page_account_orders_info_empty %}
+	                            {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+	                                type: "warning",
+	                                content: "account.rewardsInfoEmpty"|trans|sw_sanitize
+	                            } %}
+	                        {% endblock %}
+	                    {% else %}
+	                    	{% block page_account_rewards_overview %}
+		                            <div class="account-rewards-overview ">
+		                                   {% block page_account_rewards_table %}
+		                                    	{% block page_account_rewards_table_body %}
+		                                    		{% set totalPoints = 0 %}
+		                                    		{% block page_account_reward_item_reward_table_header_col %}
+										                {% block page_account_reward_item_reward_table_header %}
+										                    <div class="row reward-table-header-reward-table-header">
+										                        {% block page_account_reward_item_reward_table_header_cell_reward_rules %}
+										                            <div class="col-3 reward-table-header-reward-table-header-cell">{{ "account.rewardRulesTitle"|trans|sw_sanitize }}</div>
+										                        {% endblock %}
+										                        {% block page_account_reward_item_reward_table_header_cell_reward_points %}
+										                            <div class="col-2 reward-table-header-reward-table-header-cell">{{ "account.rewardPointsTitle"|trans|sw_sanitize }}</div>
+										                        {% endblock %}
+										                        {% block page_account_reward_item_reward_table_header_cell_reward_approve_status %}
+										                            <div class="col-2 reward-table-header-reward-table-header-cell">{{ "account.rewardApproveTitle"|trans|sw_sanitize }}</div>
+										                        {% endblock %}
+										                        {% block page_account_reward_item_reward_table_header_cell_reward_comment %}
+										                            <div class="col-4 reward-table-header-reward-table-header-cell">{{ "account.rewardCommentTitle"|trans|sw_sanitize }}</div>
+										                        {% endblock %}
+										                        {% block page_account_reward_item_reward_table_header_cell_reward_createdAt %}
+										                            <div class="col-1 reward-table-header-reward-table-header-cell">{{ "account.rewardCreatedTitle"|trans|sw_sanitize }}</div>
+										                        {% endblock %}
+										                    </div>
+										                {% endblock %}
+										            {% endblock %}
+			                                        {% for data in page.rewardData %}
+			                                        	{% set totalPoints = totalPoints + data.points %}
+			                                             <div class="table reward-table"
+			                                                 data-order-reward-loader="true">
+			                                                {% sw_include '@Storefront/storefront/page/account/reward-points/reward-item.html.twig' %}
+			                                             </div>
+			                                        {% endfor %}
+		                                    	{% endblock %}
+		                                   {% endblock %}
+		                            </div>
+                        		{% endblock %}
+                        		{% block component_reward_list_paging %}
+
+                              	{% set criteria = page.rewardCriteria %}
+                              	{% set totalPages = (page.rewardTotal/10)|round(0,'ceil') %}
+                              	{% if totalPages > 1 %}
+                              		{% set formAjaxSubmitOptions = {
+                                               replaceSelectors: ".js-reward-container",
+                                               submitOnChange: true
+                                        } %}
+                                        {% block component_reward_list_paging_form %}
+                                        	<div class="account-customer-reward-pagination">
+                                        		<form class="account-customer-reward-pagination-form"
+                                                         action="{{ path('frontend.customer.ajexreward.list') }}"
+                                                         method="post"
+                                                         data-form-ajax-submit="true"
+                                                         data-form-ajax-submit-options='{{ formAjaxSubmitOptions|json_encode }}'>
+
+                                                       <input type="hidden" name="customerId" value="{{ page.customerId }}">
+                                                       {# {% block component_reward_list_paging_csrf %}
+                                                           {{ sw_csrf('frontend.customer.ajexreward.list') }}
+                                                       {% endblock %} #}
+
+                                                       {% sw_include '@Storefront/storefront/component/pagination.html.twig' with { 
+                                                           entities: page,
+                                                           criteria: criteria
+                                                       }  %}
+
+                                                  </form>
+                                        	</div>
+                                        {% endblock %}	
+                              	{% endif %}
+                              {% endblock %}
+	                    {% endif %}
+               	</div>
+	          {% endblock %}
+          </div>
+    {% endblock %}
+{% endblock %}

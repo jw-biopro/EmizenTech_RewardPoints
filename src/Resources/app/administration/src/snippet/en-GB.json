@@ -1,0 +1,14 @@
+{
+  "sw-customer": {
+    "detail": {
+      "tabRewards": "Reward Points",
+      "cardTitleRewards": "Rewards"
+    },
+    "rewardList": {
+      "labelrewardRules": "Reward Rules",
+      "labelrewardAmount": "Amount",
+      "labelrewardPoints": "Reward Points",
+      "labelCreatedAt": "CreatedAt"
+    }
+  }
+}

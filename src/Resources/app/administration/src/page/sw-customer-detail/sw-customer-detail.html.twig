@@ -1,0 +1,11 @@
+{% block sw_customer_detail_content_tab_after %}
+    {% parent() %}
+    {% block sw_customer_detail_content_tab_reward_points %}
+        <sw-tabs-item
+            class="sw-customer-detail__tab-reward"
+            :route="{ name: 'sw.customer.rewards.detail', params: { id: customerId } }"
+            :title="$tc('sw-customer.detail.tabRewards')">
+            {{ $tc('sw-customer.detail.tabRewards') }}
+        </sw-tabs-item>
+    {% endblock %}
+{% endblock %}

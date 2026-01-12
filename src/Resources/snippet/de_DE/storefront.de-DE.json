@@ -1,0 +1,31 @@
+{
+  "account": {
+    "rewardPointsTitle": "Belohnungspunkte",
+    "rewardPointsHistoryTitle": "Verlauf der Prämienpunkte",
+    "rewardsWelcome":"Ihre letzten Prämienpunkte",
+    "rewardsInfoEmpty":"Sie haben noch keine Prämienpunkte.",
+    "rewardTitle": "Belohnung",
+    "rewardRulesTitle": "Regeln",
+    "rewardCommentTitle": "Kommentar",
+    "rewardCreatedTitle": "Hergestellt in",
+    "rewardApproveTitle" : "Status",
+    "rewardIsApprove" : "Zugelassen",
+    "rewardIsPending" : "Ausstehend",
+    "rewardIsApplied" : "Angewandt"
+  },
+  "checkout":{
+    "addRewardsLabel": "Belohnungspunkte",
+    "addRewardsPlaceholder": "Prämienpunkte eingeben",
+    "rewardPointsLeft":"You Have %rewardpoints% reward points",
+    "rewardPointsCurrencyEqual":"%pointsspendingrate% reward points = %currentcurrency%%currencyfactor%",
+    "getRewardPoints":"Reward points get",
+    "getRewardOrderPointsTitle":"Reward Points Added"
+  },
+  "error": {
+    "addToRewardCofigActiveError": "Die Verlängerung der Belohnungspunkte wurde erfolgreich deaktiviert.",
+    "addToRewardPointExistError":"Angeforderte Prämienpunkte müssen kleiner sein als verfügbare Prämienpunkte in Ihrem Konto",
+    "addToRequestPointEmptyError":"Sie haben keine Prämienpunkte",
+    "addToReedimtionCartEmptyError":"Ihr Warenkorb ist leer.",
+    "cartAmoutMinError":"Rabatt darf nicht größer sein als der Gesamtpreis im Warenkorb"
+  }
+}  

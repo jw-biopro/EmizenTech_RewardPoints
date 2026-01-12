@@ -1,0 +1,31 @@
+{
+  "account": {
+    "rewardPointsTitle": "Reward Points",
+    "rewardPointsHistoryTitle": "Reward Points History",
+    "rewardsWelcome":"Your recent reward points",
+    "rewardsInfoEmpty":"You have not reward points yet.",
+    "rewardTitle": "Reward",
+    "rewardRulesTitle": "Rules",
+    "rewardCommentTitle": "Comment",
+    "rewardCreatedTitle": "CreatedAt",
+    "rewardApproveTitle" : "Status",
+    "rewardIsApprove" : "Approved",
+    "rewardIsPending" : "Pending",
+    "rewardIsApplied" : "Applied"
+  },
+  "checkout":{
+    "addRewardsLabel": "Reward Points",
+    "addRewardsPlaceholder": "Enter reward points",
+    "rewardPointsLeft":"You have %rewardpoints% reward points",
+    "rewardPointsCurrencyEqual":"%pointsspendingrate% reward points = %currentcurrency%%currencyfactor%",
+    "getRewardPoints":"Reward points get",
+    "getRewardOrderPointsTitle":"Reward Points Added"
+  },
+  "error": {
+    "addToRewardCofigActiveError": "Reward point extention has been deactivated Successfully.",
+    "addToRewardPointExistError":"Requested Reward points must be less than available Reward points in your account",
+    "addToRequestPointEmptyError":"You do not have any reward points",
+    "addToReedimtionCartEmptyError":"Your cart is empty.",
+    "cartAmoutMinError":"Discount must not be greater than total cart price"
+  }
+}

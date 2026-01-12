@@ -1,0 +1,28 @@
+{% block sw_customer_base_metadata_campaign %}
+    {% parent() %}
+    <sw-description-list>
+        <dt class="sw-customer-base-info__label">
+            {{ $tc('sw-customer.detail.tabRewards') }}
+        </dt>
+
+        <dd 
+            v-if="!customerEditMode"
+            class="sw-customer-base__label-customer-number"
+        >
+            <span v-if="customer.extensions && customer.extensions.bioprophyl" >
+                {{ customer.extensions.bioprophyl.rewardPoints }}
+            </span>
+        </dd>
+
+        <dd v-else>
+            <sw-number-field
+                v-if="customer.extensions && customer.extensions.bioprophyl"
+                v-model:value="customer.extensions.bioprophyl.rewardPoints"
+                numberType="int"
+                :min="0"
+            />
+        </dd>
+    </sw-description-list>
+
+    
+{% endblock %}

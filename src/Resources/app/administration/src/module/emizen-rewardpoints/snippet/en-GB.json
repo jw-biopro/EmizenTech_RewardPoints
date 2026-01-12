@@ -1,0 +1,27 @@
+{
+    "emizen-rewardpoints":{
+        "general": {
+            "mainMenuItemList": "Emizentech rewardpoints",
+            "descriptionTextModule": "Emizentech rewardpoints`" 
+        },
+
+        "list": {
+            "table":{
+                "rewardRules": "Reward Rule",
+                "customerName": "Customer Name",
+                "salesChannel": "Sales Channel",
+                "points":"Points",
+                "comment":"Comment",
+                "pointsLeft":"Points Left",
+                "createdAt":"Created At",
+                "isApprove":"Status",
+                "rewardIsApprove" : "Approved",
+                "rewardIsPending" : "Pending",
+                "rewardIsApplied" : "Applied"
+            },
+            "textRewardPointsOverview": "Rewardpoint History",
+            "titleColumn": "Title",
+            "descColumn": "Description"
+        }
+    }
+}

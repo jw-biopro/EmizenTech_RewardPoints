@@ -1,0 +1,29 @@
+{
+    "emizen-rewardpoints":{
+        "general": {
+            "mainMenuItemList": "Bonus Punkte",
+            "descriptionTextModule": "Bonus Punkte"
+        },
+
+        "list": {
+            "table":{
+                "rewardRules": "Belohnungsregel",
+                "customerName": "Kundenname",
+                "salesChannel": "Verkaufskanal",
+                "points": "Punkte",
+                "comment":"Kommentar",
+                "pointsLeft":"Verbleibende Punkte",
+                "createdAt":"Erstellt am",
+                "isApprove":"Status",
+                "rewardIsApprove" : "Approved",
+                "rewardIsPending" : "Pending",
+                "rewardIsApplied" : "Applied"
+            },
+            "textRewardPointsOverview": "Prämienpunktverlauf",
+            "buttonAddStoreLocationEntry":"Reward Points-Eintrag hinzufügen",
+            "titleColumn": "Titel",
+            "descColumn": "Beschreibung",
+            "labelRewardPoints": "Bonus Punkte"
+        }
+    }
+}

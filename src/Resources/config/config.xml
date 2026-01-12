@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title lang="en-GB">Basic Configuration</title>
+        <title lang="de-DE">Grundeinstellungen</title>
+          <input-field type="bool">
+            <name>active</name>
+            <label lang="en-GB">Enable Reward Settings</label>
+            <label lang="de-DE">Belohnungseinstellungen aktivieren</label>
+          </input-field>
+    </card>
+    <card>
+        <title>Per currency unit points spending rate</title>
+        <title lang="de-DE">Ausgaberate pro Währungseinheit Punkte</title>
+        <input-field type="text">
+            <name>pointsspendingrate</name>
+            <label lang="en-GB">Spending Rate</label>
+            <label lang="de-DE">Ausgabenrate</label>
+        </input-field>
+    </card>
+    <card>
+        <title lang="en-GB">Registration Reward Settings</title>
+        <title lang="de-DE">Registrierungsbelohnungseinstellungen</title>
+        <input-field type="bool">
+            <name>registrationactive</name>
+            <label lang="en-GB">Enable</label>
+            <label lang="de-DE">Aktivieren</label>
+        </input-field>
+        <input-field type="text">
+            <name>registrationrewardpoint</name>
+            <label lang="en-GB">Points Earned</label>
+            <label lang="de-DE">Punkte erhalten</label>
+            <helpText lang="en-GB">Set the Registration points</helpText>
+            <helpText lang="de-DE">Legen Sie die Registrierungspunkte fest</helpText>
+        </input-field>
+    </card>
+    <card>
+        <title lang="en-GB">Newsletter Reward Settings</title>
+        <title lang="de-DE">Newsletter-Belohnungseinstellungen</title>
+        <input-field type="bool">
+            <name>newslettersubscriptionactive</name>
+            <label lang="en-GB">Enable</label>
+            <label lang="de-DE">Aktivieren</label>
+        </input-field>
+        <input-field type="text">
+            <name>newslettersubscriptionpoint</name>
+            <label lang="en-GB">Subscription points</label>
+            <label lang="de-DE">Abo-Punkte</label>
+            <helpText lang="en-GB">Set the newsletter subscription points</helpText>
+            <helpText lang="de-DE">Legen Sie die Newsletter-Abonnementpunkte fest</helpText>
+        </input-field>
+    </card>
+    <card>
+        <title lang="en-GB">Reward Settings for Order Completed</title>
+        <title lang="de-DE">Prämieneinstellungen für abgeschlossene Bestellung</title>
+        <input-field type="bool">
+            <name>ordercompletedactive</name>
+            <label lang="en-GB">Enable</label>
+            <label lang="de-DE">Aktivieren</label>
+        </input-field>
+        <input-field type="text">
+            <name>ordercompletedpoint</name>
+            <label lang="en-GB">Order points (In Percent of total Ordered Amount)</label>
+            <label lang="de-DE">Punkte bestellen (In Prozent der Gesamtbestellmenge)</label>
+            <helpText lang="en-GB">Set the order completed points</helpText>
+            <helpText lang="de-DE">Stellen Sie die abgeschlossenen Punkte der Bestellung ein</helpText>
+        </input-field>
+    </card>
+</config>

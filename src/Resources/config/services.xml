@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="EmizenTech_RewardPoints\Core\Content\RewardPointsEntity\EmizeCustomerRewardEntityDefinition">
+             <tag name="shopware.entity.definition" entity="emize_customer_earn_rewards_points" />
+        </service>  
+        <service id="EmizenTech_RewardPoints\Subscriber\RewardPointsSubscriber">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="emize_customer_earn_rewards_points.repository"/>
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="customer.repository"/>
+            <argument type="service" id="bioprophyl_customer.repository"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="logger" />
+            <tag name="kernel.event_subscriber"/>
+        </service>
+        <service id="EmizenTech_RewardPoints\Controller\CustomerRewardController" public="true">
+            <argument type="service" id="emize_customer_earn_rewards_points.repository"/>
+            <argument type="service" id="bioprophyl_customer.repository"/>
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\LineItemFactoryRegistry"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\AbsolutePriceCalculator"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <call method="setTwig">
+                <argument type="service" id="twig"/>
+            </call>
+        </service>
+        <service id="EmizenTech_RewardPoints\Controller\CheckoutController" public="true">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPageLoader"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPageLoader"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Finish\CheckoutFinishPageLoader"/>
+            <argument type="service" id="Shopware\Core\Checkout\Order\SalesChannel\OrderService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Payment\PaymentService"/>
+            <argument type="service" id="Shopware\Storefront\Page\Checkout\Offcanvas\OffcanvasCartPageLoader"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Customer\SalesChannel\LogoutRoute"/>
+            <argument type="service" id="emize_customer_earn_rewards_points.repository"/>
+            <call method="setContainer">
+            <argument type="service" id="service_container"/>
+            </call>
+            <call method="setTwig">
+            <argument type="service" id="twig"/>
+            </call>
+        </service>
+
+        <service id="EmizenTech_RewardPoints\Service\RewardHandler">
+            <tag name="shopware.cart.line_item.factory" />
+        </service>
+        
+        <service id="EmizenTech_RewardPoints\Core\Checkout\Cart\RewardProcessor">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\PercentagePriceCalculator"/>
+            <tag name="shopware.cart.processor" priority="4800"/>
+        </service>
+
+        <service id="EmizenTech_RewardPoints\Core\Checkout\Order\Api\OrderActionsController" public="true">
+            <argument type="service" id="Shopware\Core\Checkout\Order\SalesChannel\OrderService"/>
+            <argument type="service" id="Shopware\Core\System\StateMachine\StateMachineDefinition"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+            <argument type="service" id="emize_customer_earn_rewards_points.repository"/>
+        </service>
+    </services>
+</container>

@@ -1,0 +1,52 @@
+{% block page_account_reward_item_overview %}
+    <div class="reward-wrapper">
+        <div class="reward-item-header">
+            
+            {% block page_account_reward_item_reward_table_body_col %}
+                {% block page_account_reward_item_reward_table_body %}
+                    <div class="row reward-table-header-reward-table-body">
+                        {% block page_account_reward_item_reward_table_body_cell_reward_rules %}
+                            <div class="col-3 reward-table-header-reward-table-body-cell" style="word-wrap: break-word;">
+                                <strong class="reward-table-header-label">
+                                    {{data.rewardRules}}
+                                </strong>
+                            </div>
+                        {% endblock %}
+                        {% block page_account_reward_item_reward_table_body_cell_reward_points %}
+                            <div class="col-2 reward-table-header-reward-table-body-cell">
+                                <strong class="reward-table-header-label">
+                                    {{data.points}}
+                                </strong>
+                            </div>
+                        {% endblock %}
+                        {% block page_account_reward_item_reward_table_body_cell_reward_approve_status %}
+                            <div class="col-2 reward-table-header-reward-table-body-cell">
+                                <strong class="reward-table-header-label">
+                                    {% if data.isApprove == 1 and data.isStatus != 2 %}
+                                        {{"account.rewardIsApprove"|trans|sw_sanitize}}
+                                    {% elseif data.isApprove == 1  and data.isStatus == 2 %}
+                                        {{"account.rewardIsApplied"|trans|sw_sanitize}}
+                                    {% else %}    
+                                        {{"account.rewardIsPending"|trans|sw_sanitize}}
+                                    {% endif %}
+                                </strong>
+                            </div>
+                        {% endblock %}
+                        {% block page_account_reward_item_reward_table_body_cell_reward_comment %}
+                            <div class="col-4 reward-table-header-reward-table-body-cell" style="word-wrap: break-word;">
+                                <span class="reward-table-body-value">{{data.comment}}</span>
+                            </div>
+                        {% endblock %}
+                        {% block page_account_reward_item_reward_table_body_cell_reward_createdAt %}
+                            <div class="col-1 reward-table-header-reward-table-body-cell">
+                                <strong class="reward-table-header-label">
+                                    {{data.createdAt|format_date('short', locale=app.request.locale)}}
+                                </strong>
+                            </div>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

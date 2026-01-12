@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+          {# add customer reward points and history #}
+{% block page_account_sidebar_menu_inner %}
+     {{ parent() }}
+     {% if page.header.extensions.emizentechSystemConfig and
+           page.header.extensions.emizentechSystemConfig is defined and
+           page.header.extensions.emizentechSystemConfig is not null and
+           page.header.extensions.emizentechSystemConfig|length > 0 and
+           page.header.extensions.emizentechSystemConfig is defined and
+           page.header.extensions.emizentechSystemConfig is not null
+     %}
+          {% block page_account_sidebar_link_rewards %}
+               <a href="{{ path('frontend.customer.reward.list') }}"
+                    title="{{ "account.rewardPointsTitle"|trans|striptags }}"
+                    class="list-group-item list-group-item-action account-aside-item{% if activeRoute is same as('frontend.customer.reward.list') %} is-active{% endif %}">
+                    {{ "account.rewardPointsTitle"|trans|sw_sanitize }}
+               </a>
+          {% endblock %}
+     {% endif %}  
+{% endblock %}

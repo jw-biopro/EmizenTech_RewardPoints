@@ -1,0 +1,41 @@
+{% block sw_customer_detail_rewards %}
+    <sw-card
+        class="sw-customer-detail-rewards"
+        :title="cardTitle">
+        {% block sw_customer_detail_rewards_data %}
+            <template #grid>
+                <sw-data-grid
+                    ref="grid"
+                    :columns="rewardColumns"
+                    :is-loading="isLoading"
+                    :show-selection="false"
+                    :show-actions="false"
+                    :dataSource="dataSource"
+                    :items="dataSource"
+                    :page="page"
+                    :limit="limit"
+                    :total="total"
+                >
+
+                    <template #column-isApprove="{ item }">
+                        <sw-label size="default" v-if="item.isApprove == 1 && item.isStatus != 2" appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsApprove') }}
+                        </sw-label>
+                        <sw-label size="default" v-else-if="item.isApprove == 1 && item.isStatus == 2" appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsApplied') }}
+                        </sw-label>
+                        <sw-label size="default" v-else appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsPending') }}
+                        </sw-label>
+                    </template>
+
+                    <template #column-createdAt="{ item }">
+                        <sw-time-ago :date="item.createdAt" />
+                    </template>
+
+                </sw-data-grid>
+            </template>
+        {% endblock %}
+                <sw-pagination :total="total" :limit="limit" :page="page"></sw-pagination>
+    </sw-card>
+{% endblock %}

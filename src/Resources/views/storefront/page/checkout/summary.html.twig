@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/page/checkout/summary.html.twig' %}
+{% block page_checkout_summary %}
+    {{ parent() }}
+
+    {#  check rewardPoint extentions active #}
+    {% if page.header.extensions.emizentechSystemConfig and
+           page.header.extensions.emizentechSystemConfig is defined and
+           page.header.extensions.emizentechSystemConfig is not null and
+           page.header.extensions.emizentechSystemConfig|length > 0 and
+           page.header.extensions.emizentechSystemConfig is defined and
+           page.header.extensions.emizentechSystemConfig is not null and
+           page.header.extensions.emizentechSystemConfig.ordercompletedpoint is not null
+    %}
+        {% block page_checkout_summary_reward_points %}
+            {% set field_totalPrice = page.cart.price.totalPrice %}
+            {% set marks = (field_totalPrice * page.header.extensions.emizentechSystemConfig.ordercompletedpoint) / 100 %}  
+               
+            <div class="order-reward-points">
+                <span>{{ "checkout.getRewardOrderPointsTitle"|trans|sw_sanitize }}</span>
+                <span style="float:right">+{{ marks|number_format }}</span>
+            </div>
+            {# <span style="float:right">+{{ page.header.extensions.emizentechSystemConfig.ordercompletedpoint }}</span> #}
+        {% endblock %}    
+    {% endif %}
+{% endblock %}

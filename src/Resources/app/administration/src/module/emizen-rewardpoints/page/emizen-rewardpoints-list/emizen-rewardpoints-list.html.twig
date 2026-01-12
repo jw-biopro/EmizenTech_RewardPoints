@@ -1,0 +1,79 @@
+{% block emizen_rewardpoints_list %}
+<!-- This page is created to show list of rewardpoints, user can edit and delete the records also -->
+    <sw-page class="emizen-rewardpoints-list">
+        <template slot="smart-bar-header">
+            <h2>
+                {% block emizen_rewardpoints_list_smart_bar_header_title_text %}
+                    {{ $tc('emizen-rewardpoints.list.textRewardPointsOverview') }}
+                {% endblock %}
+                {% block emizen_rewardpoints_list_smart_bar_header_amount %}
+                    <span v-if="!isLoading" class="sw-page__smart-bar-amount">
+                        ({{ total }})
+                    </span>
+                {% endblock %}
+            </h2>
+        </template>
+        <template #language-switch>
+            <sw-language-switch @on-change="changeLanguage"></sw-language-switch>
+        </template>
+        {% block emizen_rewardpoints_list_smart_bar_actions %}
+        <template slot="smart-bar-actions">
+            
+        </template>
+        {% endblock %}
+        <template #content>
+            {% block emizen_rewardpoints_list_content %}
+            <!-- <ul id="example-1">
+              <li v-for="rp in rewardpoints">
+                {{ rp }}
+              </li>
+            </ul> -->
+            <sw-entity-listing
+                v-if="rewardpoints"
+                :items="rewardpoints"
+                :repository="rewardPointsRepository"
+                :showSelection="false"
+                :columns="columns"
+                :showActions="false"
+                >
+                {% block emizen_rewardpoints_list_grid_columns_name %}
+                    <template #column-name="{ item }">
+                        <router-link 
+                            v-if="item.id"
+                            :to="{ name: 'sw.customer.detail', params: { id: item.customer.id } }">
+                            {{ item.customer.firstName }} {{ item.customer.lastName }}
+                        </router-link>
+                    </template>
+
+                    <template #column-isApprove="{ item }">
+                        <sw-label size="default" v-if="item.isApprove == 1 && item.isStatus != 2" appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsApprove') }}
+                        </sw-label>
+                        <sw-label size="default" v-else-if="item.isApprove == 1 && item.isStatus == 2" appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsApplied') }}
+                        </sw-label>
+                        <sw-label size="default" v-else appearance="default" :ghost="false" :caps="false" :dismissable="true">
+                            {{ $tc('emizen-rewardpoints.list.table.rewardIsPending') }}
+                        </sw-label>
+                    </template>
+
+                    <template #column-createdAt="{ item }">
+                        <sw-time-ago :date="item.createdAt" />
+                    </template>
+
+                    <template #column-active="{ item, isInlineEdit }">
+
+                        {% block emizen_rewardpoints_list_grid_columns_name_content %}
+                        <template>
+                            <sw-icon v-if="item.active" name="small-default-checkmark-line-medium" small class="is--active"></sw-icon>
+                            <sw-icon v-else name="small-default-x-line-medium" small class="is--inactive"></sw-icon>
+                        </template>
+                        {% endblock %}
+                    </template>
+                {% endblock %}
+
+            </sw-entity-listing>
+            {% endblock %}
+        </template>
+    </sw-page>
+{% endblock %}
